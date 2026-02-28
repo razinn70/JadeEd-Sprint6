@@ -13,7 +13,7 @@ services:
       - backend-frontend
 
   database:
-    build: ./database
+    image: mariadb:10
     environment:
       - MYSQL_ROOT_PASSWORD=pwd
       - MYSQL_DATABASE=jade_db
