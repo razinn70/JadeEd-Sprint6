@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      - DB_ADDRESS=jdbc:mysql://database:3306
+      - DB_DATABASE=jade_db
+      - DB_USER=root
+      - DB_PASSWORD=pwd
+    networks:
+      - backend-database
+      - backend-frontend
+
+  database:
+    build: ./database
+    environment:
+      - MYSQL_ROOT_PASSWORD=pwd
+      - MYSQL_DATABASE=jade_db
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - backend-database
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3001:3000"
+    environment:
+      - BACKEND_PROXY=http://backend:8080
+    networks:
+      - backend-frontend
+
+volumes:
+  mariadb_data:
+
+networks:
+  backend-database:
+  backend-frontend:
