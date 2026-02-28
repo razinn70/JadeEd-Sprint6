@@ -6,6 +6,7 @@ WORKDIR /app
 
 COPY gradle/wrapper/ gradle/wrapper/
 COPY gradlew gradlew.bat ./
+RUN chmod +x ./gradlew
 COPY build.gradle ./
 
 RUN --mount=type=cache,target=/home/gradle/.gradle \
