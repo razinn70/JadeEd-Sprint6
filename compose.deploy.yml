@@ -25,7 +25,7 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "3001:3000"
+      - "3000:3000"
     environment:
       - BACKEND_PROXY=http://backend:8080
     networks:
