@@ -24,8 +24,8 @@ function App() {
         education ministry decision-makers.
       </p>
 
-      <p style={{ textAlign: 'justify'}}>
-        JadeEd addresses this by turning Statistics Canada's ODEF dataset into
+      <p style={{ textAlign: 'justify' }}>
+        JadeEd addresses this by turning Statistics Canada&apos;s ODEF dataset into
         clear visuals and comparisons in one place. It features a filterable interactive map
         that plots facilities by latitude/longitude which stays readable from a national
         perspective through clustering. It also has a grouped bar chart that compares facility
