@@ -8,13 +8,13 @@ function App() {
       padding: '40px 20px',
       fontFamily: 'Georgia, serif',
       lineHeight: '1.8',
-      color: '#333'
+      color: '#333',
     }}>
       <h1 style={{ textAlign: 'center', marginBottom: '40px' }}>
         JadeEd
       </h1>
 
-      <p style={{ textAlign: 'justify'}}>
+      <p style={{ textAlign: 'justify' }}>
         Your education affects how you think, what opportunities you have, how you act,
         and impacts your role in society. That is why education planning is important.
         To plan educational facilities effectively, we must ask ourselves what facilities
@@ -34,7 +34,7 @@ function App() {
         rather than repeatedly filtering, recounting, and staring at massive tables.
       </p>
 
-      <p style={{ textAlign: 'justify'}}>
+      <p style={{ textAlign: 'justify' }}>
         Our target users are provincial education analysts and planning teams who need fast,
         consistent educational facilities comparisons across provinces and territories.
         JadeEd focuses on ODEF-based mapping and facility-type comparison charts.
