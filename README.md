@@ -13,7 +13,7 @@ To deploy:
 2. Make sure Docker is open
 3. ssh socs@jade.socs.uoguelph.ca
 4. Enter password (check Discord #sprint-1 pinned messages)
-5. cd educational-facilities-landscape
+5. cd JadeEd
 6. git checkout feature/0-deployment
 7. git pull origin feature/0-deployment
 8. sudo docker compose -f compose.deploy.yml down -v
