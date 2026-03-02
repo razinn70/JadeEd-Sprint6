@@ -11,7 +11,7 @@ function App() {
       color: '#333',
     }}>
       <h1 style={{ textAlign: 'center', marginBottom: '40px' }}>
-        JadEd
+        JadeEd
       </h1>
 
       <p style={{ textAlign: 'justify' }}>
@@ -24,8 +24,8 @@ function App() {
         education ministry decision-makers.
       </p>
 
-      <p style={{ textAlign: 'justify' }}>
-        JadEd addresses this by turning Statistics Canada&rsquo;s ODEF dataset into
+      <p style={{ textAlign: 'justify'}}>
+        JadeEd addresses this by turning Statistics Canada's ODEF dataset into
         clear visuals and comparisons in one place. It features a filterable interactive map
         that plots facilities by latitude/longitude which stays readable from a national
         perspective through clustering. It also has a grouped bar chart that compares facility
@@ -37,13 +37,13 @@ function App() {
       <p style={{ textAlign: 'justify' }}>
         Our target users are provincial education analysts and planning teams who need fast,
         consistent educational facilities comparisons across provinces and territories.
-        JadEd focuses on ODEF-based mapping and facility-type comparison charts.
+        JadeEd focuses on ODEF-based mapping and facility-type comparison charts.
         It does not include enrollment/capacity forecasting, facility ratings, or editing
         facility records.
       </p>
 
       <p style={{ fontWeight: 'bold', textAlign: 'center', marginTop: '40px' }}>
-        We need your support for JadEd so education planning teams can make
+        We need your support for JadeEd so education planning teams can make
         faster, evidence-based decisions using facility data across Canada.
       </p>
     </div>
