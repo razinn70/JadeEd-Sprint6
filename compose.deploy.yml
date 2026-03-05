@@ -30,6 +30,9 @@ services:
       - BACKEND_PROXY=http://backend:8080
     networks:
       - backend-frontend
+  
+  python:
+    build: ./python
 
 volumes:
   mariadb_data:

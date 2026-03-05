@@ -25,3 +25,8 @@ services:
       MYSQL_DATABASE: yourproject
     ports:
       - "3306:3306"
+  
+  python:
+    build: ./python
+    ports:
+      - "5000:5000"
