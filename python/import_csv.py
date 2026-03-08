@@ -1,4 +1,5 @@
 import os
+import re
 import hashlib
 from typing import Any
 
@@ -54,6 +55,19 @@ def normalize_text(value: Any) -> str | None:
     if value is None:
         return None
     return str(value).strip()
+
+def extract_lat_long(geometry: Any) -> tuple[float | None, float | None]:
+    geometry = normalize_text(geometry)
+    if geometry is None:
+        return None, None
+
+    match = re.match(r"POINT\s*\(([-\d.]+)\s+([-\d.]+)\)", geometry)
+    if not match:
+        return None, None
+    
+    longitude = float(match.group(1))
+    latitude = float(match.group(2))
+    return latitude, longitude
 
 
 def make_location_key(row: pd.Series) -> str:
@@ -197,6 +211,8 @@ def main():
                 continue
 
             seen_location_keys.add(location_key)
+            latitude, longitude = extract_lat_long(row.get("geometry"))
+            
             location_rows.append(
                 (
                     location_key,
@@ -208,6 +224,8 @@ def main():
                     normalize_text(row.get("dguid")),
                     normalize_text(row.get("csdname")),
                     normalize_text(row.get("geometry")),
+                    latitude,
+                    longitude,
                 )
             )
 
@@ -222,9 +240,11 @@ def main():
                     province_code,
                     dguid,
                     csdname,
-                    geometry
+                    geometry,
+                    latitude,
+                    longitude
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """
             for batch in chunks(location_rows, BATCH_SIZE):
                 cursor.executemany(location_sql, batch)
