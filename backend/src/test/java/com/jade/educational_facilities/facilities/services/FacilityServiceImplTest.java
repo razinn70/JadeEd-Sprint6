@@ -1,4 +1,4 @@
-package com.jade.educational_facilities;
+package com.jade.educational_facilities.facilities.services;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -29,15 +29,18 @@ public class FacilityServiceImplTest {
     private FacilityServiceImpl facilityService;
 
     @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
+    }
 
     @Test
     public void testGetAllFacilities() {
-        List<Facility> expectedFacilities = new ArrayList<>();
-        when (facilityDao.findAll()).thenReturn(expectedFacilities);
+        List<FacilityMarkerView> expectedFacilities = new ArrayList<>();
+        when (facilityDao.findAllFacilityMarkers()).thenReturn(expectedFacilities);
 
         List<FacilityMarkerView> result = facilityService.getAllFacilities();
         assertNotNull(result);
         assertEquals(expectedFacilities, result);
-        verify(facilityDao, times(1)).findAll();
+        verify(facilityDao, times(1)).findAllFacilityMarkers();
     }
 }
