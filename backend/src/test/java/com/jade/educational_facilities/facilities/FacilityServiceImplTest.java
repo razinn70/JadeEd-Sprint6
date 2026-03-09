@@ -19,6 +19,7 @@ import org.mockito.MockitoAnnotations;
 import com.jade.educational_facilities.facilities.dao.FacilityDao;
 import com.jade.educational_facilities.facilities.models.Facility;
 import com.jade.educational_facilities.facilities.models.FacilityMarkerView;
+import com.jade.educational_facilities.facilities.models.FacilityServiceImpl;
 
 public class FacilityServiceImplTest {
     @Mock
@@ -36,7 +37,7 @@ public class FacilityServiceImplTest {
 
         List<FacilityMarkerView> result = facilityService.getAllFacilities();
         assertNotNull(result);
-        assertEquals(expectedFacilities);
+        assertEquals(expectedFacilities, result);
         verify(facilityDao, times(1)).findAll();
     }
 }
