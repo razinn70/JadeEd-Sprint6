@@ -37,6 +37,8 @@ CREATE TABLE IF NOT EXISTS locations (
     dguid TEXT,
     csdname TEXT,
     geometry LONGTEXT,
+    latitude DOUBLE,
+    longitude DOUBLE,
     UNIQUE KEY uq_location_key (location_key)
 );
 
