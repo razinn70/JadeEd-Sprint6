@@ -1,6 +1,7 @@
 package com.jade.educational_facilities;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -16,8 +17,8 @@ import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
 
 import com.jade.educational_facilities.facilities.dao.FacilityDao;
-import com.jade.educational_facilities.models.Facility;
-import com.jade.educational_facilities.models.FacilityMarkerView;
+import com.jade.educational_facilities.facilities.models.Facility;
+import com.jade.educational_facilities.facilities.models.FacilityMarkerView;
 
 public class FacilityServiceImplTest {
     @Mock
