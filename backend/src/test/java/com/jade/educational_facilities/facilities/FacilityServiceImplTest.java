@@ -1,0 +1,41 @@
+package com.jade.educational_facilities;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import org.mockito.MockitoAnnotations;
+
+import com.jade.educational_facilities.facilities.dao.FacilityDao;
+import com.jade.educational_facilities.models.Facility;
+import com.jade.educational_facilities.models.FacilityMarkerView;
+
+public class FacilityServiceImplTest {
+    @Mock
+    private FacilityDao facilityDao;
+
+    @InjectMocks
+    private FacilityServiceImpl facilityService;
+
+    @BeforeEach
+
+    @Test
+    public void testGetAllFacilities() {
+        List<Facility> expectedFacilities = new ArrayList<>();
+        when (facilityDao.findAll()).thenReturn(expectedFacilities);
+
+        List<FacilityMarkerView> result = facilityService.getAllFacilities();
+        assertNotNull(result);
+        assertEquals(expectedFacilities);
+        verify(facilityDao, times(1)).findAll();
+    }
+}
