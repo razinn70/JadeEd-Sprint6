@@ -19,7 +19,7 @@ import org.mockito.MockitoAnnotations;
 import com.jade.educational_facilities.facilities.dao.FacilityDao;
 import com.jade.educational_facilities.facilities.models.Facility;
 import com.jade.educational_facilities.facilities.models.FacilityMarkerView;
-import com.jade.educational_facilities.facilities.models.FacilityServiceImpl;
+import com.jade.educational_facilities.facilities.services.FacilityServiceImpl;
 
 public class FacilityServiceImplTest {
     @Mock
