@@ -10,6 +10,9 @@ services:
     build: ./backend
     ports:
       - "8080:8080"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
     environment:
       SPRING_DATASOURCE_URL: jdbc:mariadb://database:3306/jade_db
       SPRING_DATASOURCE_USERNAME: root
