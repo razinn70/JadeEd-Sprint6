@@ -71,10 +71,31 @@ task printJacocoSummary {
         def csvFile = file("${buildDir}/reports/jacoco/test/jacocoTestReport.csv")
         if (csvFile.exists()) {
             println "\n=== JaCoCo Coverage Summary ==="
-            csvFile.eachLine { line ->
-                if (line.startsWith("GROUP,", 0)) {
-                    
+            
+            // First, let's see what groups are available
+            println "Available groups in CSV:"
+            def groups = []
+            
+            csvFile.eachLine { line, count ->
+                if (count == 1) {
+                    println "Header: $line"
                 } else {
+                    def parts = line.split(',')
+                    if (parts.size() >= 1) {
+                        def group = parts[0]
+                        if (!groups.contains(group)) {
+                            groups << group
+                        }
+                    }
+                }
+            }
+            
+            println "Groups found: $groups"
+            println "------------------------"
+            
+            // Now look for the summary row (might be "All", "Total", "Overall", etc.)
+            csvFile.eachLine { line, count ->
+                if (count > 1) {  // Skip header
                     def parts = line.split(',')
                     if (parts.size() >= 11) {
                         def group = parts[0]
@@ -85,11 +106,15 @@ task printJacocoSummary {
                         def lineMissed = parts[7]?.toInteger() ?: 0
                         def lineCovered = parts[8]?.toInteger() ?: 0
                         
-                        if (group == "All") {
+                        // Check for any row that looks like a total (has large numbers or specific name)
+                        println "Group '$group': Inst=${instructionCovered}/${instructionMissed+instructionCovered}"
+                        
+                        if (group.toLowerCase() in ['all', 'total', 'overall', 'summary']) {
                             def instructionTotal = instructionMissed + instructionCovered
                             def branchTotal = branchMissed + branchCovered
                             def lineTotal = lineMissed + lineCovered
                             
+                            println "\n✅ Found summary in group '$group':"
                             println "Overall Coverage:"
                             println "  Instructions: ${instructionCovered}/${instructionTotal} (${instructionTotal > 0 ? Math.round(instructionCovered * 100 / instructionTotal) : 0}%)"
                             println "  Branches: ${branchCovered}/${branchTotal} (${branchTotal > 0 ? Math.round(branchCovered * 100 / branchTotal) : 0}%)"
