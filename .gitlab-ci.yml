@@ -10,7 +10,7 @@ lint-frontend:
     - cd frontend  
   script:
     - echo "Starting Frontend linting..."
-    - npm ci  
+    - npm ci --legacy-peer-deps
     - npm run lint
     - npm run lint:fix
   rules:
@@ -28,7 +28,7 @@ test-frontend:
     - cd frontend
   script:
     - echo "Running Frontend Tests"
-    - npm ci
+    - npm ci --legacy-peer-deps
     - npm test -- --coverage --watchAll=false
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
