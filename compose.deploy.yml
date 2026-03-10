@@ -4,10 +4,15 @@ services:
   backend:
     build: ./backend
     environment:
-      - DB_ADDRESS=jdbc:mysql://database:3306
+      - DB_ADDRESS=jdbc:mariadb://database:3306
       - DB_DATABASE=jade_db
       - DB_USER=root
       - DB_PASSWORD=pwd
+    depends_on:
+      database:
+        condition: service_healthy
+      importer:
+        condition: service_completed_successfully
     networks:
       - backend-database
       - backend-frontend
@@ -20,6 +25,11 @@ services:
     volumes:
       - mariadb_data:/var/lib/mysql
       - ./database:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-uroot", "-ppwd"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
     networks:
       - backend-database
 
@@ -29,9 +39,10 @@ services:
       - "3000:3000"
     environment:
       - BACKEND_PROXY=http://backend:8080
+      - DANGEROUSLY_DISABLE_HOST_CHECK=true
     networks:
       - backend-frontend
-  
+
   python:
     build: ./python
     ports:
@@ -45,6 +56,21 @@ services:
       - DB_NAME=jade_db
     volumes:
       - ./database:/output
+
+  importer:
+    build: ./python
+    command: python import_csv.py
+    environment:
+      - DB_USER=root
+      - DB_PASSWORD=pwd
+      - DB_HOST=database
+      - DB_NAME=jade_db
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: "no"
+    networks:
+      - backend-database
 
 volumes:
   mariadb_data:
