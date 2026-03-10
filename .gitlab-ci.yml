@@ -76,7 +76,7 @@ test-backend:
     - cd backend
   script:
     - echo "Starting Backend Testing"
-    - ./gradlew --no-daemon clean test jacocoTestReport printJacocoDisplay
+    - ./gradlew --no-daemon clean test jacocoTestReport printJacocoSummary
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
       when: always
