@@ -53,7 +53,7 @@ lint-backend:
     - cd backend
   script:
     - echo "Starting Backend linting"
-    -  ./gradlew --no-daemon clean test jacocoTestReport printJacocoSummary
+    -  ./gradlew checkstyleMain spotbugsMain
   rules: 
     - if: $CI_PIPELINE_SOURCE == "push"
       when: always
@@ -76,7 +76,7 @@ test-backend:
     - cd backend
   script:
     - echo "Starting Backend Testing"
-    - ./gradlew --no-daemon clean test jacocoTestReport printJacocoSummary --console=plain
+    - ./gradlew --no-daemon clean test jacocoTestReport printJacocoSummary
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
       when: always
