@@ -21,7 +21,7 @@ public class FacilityServiceImpl implements FacilityService {
     }
 
     @Override
-    public long getFacilityCountByProvince(String province) {
-        return facilityDao.countFacilitiesByProvince(province);
+    public long getFacilityCountByProvince(String province, String facilityType) {
+        return facilityDao.countFacilitiesByProvince(province, facilityType);
     }
 }

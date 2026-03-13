@@ -29,7 +29,9 @@ public interface FacilityDao extends JpaRepository<Facility, Integer> {
             SELECT COUNT(*)
             FROM facilities f
             JOIN locations l ON f.location_id = l.location_id
-            WHERE LOWER(l.province_code) = LOWER(:province)
+            JOIN facility_types ft ON f.facility_type_id = ft.facility_type_id
+            WHERE (LOWER(l.province_code) = LOWER(:province)) AND
+                (LOWER(ft.facility_type_name) = LOWER(:facility_type))
             """, nativeQuery = true)
-    long countFacilitiesByProvince(@Param("province") String province);
+    long countFacilitiesByProvince(@Param("province") String province, @Param("facility_type") String facilityType);
 }

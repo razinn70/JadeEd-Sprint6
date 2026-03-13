@@ -25,7 +25,7 @@ public class FacilityController {
     }
 
     @GetMapping("/count")
-    public long getFacilityCountByProvince(@RequestParam String province) {
-        return facilityService.getFacilityCountByProvince(province);
+    public long getFacilityCountByProvince(@RequestParam String province, @RequestParam String facilityType) {
+        return facilityService.getFacilityCountByProvince(province, facilityType);
     }
 }
