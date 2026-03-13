@@ -5,6 +5,7 @@ import com.jade.educational_facilities.facilities.services.FacilityService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -21,5 +22,10 @@ public class FacilityController {
     @GetMapping
     public List<FacilityMarkerView> getFacilities() {
         return facilityService.getAllFacilities();
+    }
+
+    @GetMapping("/count")
+    public long getFacilityCountByProvince(@RequestParam String province) {
+        return facilityService.getFacilityCountByProvince(province);
     }
 }

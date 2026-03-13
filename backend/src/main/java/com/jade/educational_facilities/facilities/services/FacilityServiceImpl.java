@@ -19,4 +19,9 @@ public class FacilityServiceImpl implements FacilityService {
     public List<FacilityMarkerView> getAllFacilities() {
         return facilityDao.findAllFacilityMarkers();
     }
+
+    @Override
+    public long getFacilityCountByProvince(String province) {
+        return facilityDao.countFacilitiesByProvince(province);
+    }
 }
