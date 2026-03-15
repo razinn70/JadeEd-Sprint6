@@ -5,4 +5,5 @@ import java.util.List;
 
 public interface FacilityService {
     List<FacilityMarkerView> getAllFacilities();
+    long getFacilityCountByProvince(String province, String facilityType);
 }
